@@ -1,6 +1,6 @@
 /* Colors and type */
 :root {
-  --ink: #122f33;
+  --ink: #000;
   --body: #314447;
   --sea: #006961;
   --muted: #526669;
@@ -25,9 +25,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0 
 button,summary { cursor: pointer }
 svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 .symbols { position: absolute; width: 0; height: 0 }
-h1,h2 { color: var(--ink); font: 400 clamp(2.25rem,3.3vw,3rem)/1.13 var(--serif); letter-spacing: -.038em }
-h2 i { color: var(--sea); font-weight: normal }
-h3 { font: 400 1.65rem/1.29 var(--serif); color: var(--ink); letter-spacing: -.017em }
+h1,h2,h3,h4,h5,h6,summary,th,.eyebrow,.kicker { color: var(--ink) }
+:is(h1,h2,h3,h4,h5,h6,summary,th) a:any-link { color: inherit; text-decoration-color: currentColor }
+h1,h2 { font: 400 clamp(2.25rem,3.3vw,3rem)/1.13 var(--serif); letter-spacing: -.038em }
+h3 { font: 400 1.65rem/1.29 var(--serif); letter-spacing: -.017em }
 p + p, h3 + p { margin-top: .6rem }
 .wrap { width: min(84%, 73rem); margin-inline: auto }
 .skip { position: fixed; top: -8rem; left: 1rem; padding: 1rem; background: white; z-index: 20 }
@@ -38,11 +39,11 @@ header { position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--line) 
 .bar, .brand, nav, nav a, .contact, .profiles, .profiles a, .university, .file, .bottom { display: flex; align-items: center }
 .bar { min-height: var(--bar); gap: clamp(1.25rem,2.4vw,2.5rem) }
 .brand,nav a,.contact,.profiles a,.university,.paper h3 a,.file { text-decoration: none }
-.brand { width: fit-content; flex-shrink: 0; gap: .75rem; color: var(--ink); font: 400 1.63rem/1.1 var(--serif); letter-spacing: -.036em }
+.brand:any-link,nav a:any-link { color: var(--ink) }
+.brand { width: fit-content; flex-shrink: 0; gap: .75rem; font: 400 1.63rem/1.1 var(--serif); letter-spacing: -.036em }
 nav { gap: clamp(1.2rem,2vw,2.1rem); margin-left: auto }
-nav a { white-space: nowrap; position: relative; font-size: .99rem; font-weight: 500; padding: .6rem 0; color: #293d40 }
-nav a::after { content: ""; height: 2px; position: absolute; inset: auto 0 .11rem; background: var(--sea); transform: scaleX(0); transition: transform .18s }
-nav a[aria-current],nav a:hover { color: var(--sea) }
+nav a { white-space: nowrap; position: relative; font-size: .99rem; font-weight: 500; padding: .6rem 0 }
+nav a::after { content: ""; height: 2px; position: absolute; inset: auto 0 .11rem; background: currentColor; transform: scaleX(0); transition: transform .18s }
 nav a[aria-current]::after,nav a:hover::after { transform: scaleX(1) }
 .contact,.file { width: fit-content; gap: .55rem; font-size: .96rem; font-weight: 500; line-height: 1.3; border-radius: .54rem; transition: background .17s, color .17s }
 .contact { color: var(--sea); border: 1px solid #86afa9; background: white; padding: .74rem 1.14rem }
@@ -58,7 +59,7 @@ nav a[aria-current]::after,nav a:hover::after { transform: scaleX(1) }
 #about { background: linear-gradient(104deg, #f8faf8 17%, #f2f8f6 61%, #e5f3f0) }
 .hero { display: grid; grid-template-columns: 55% 45%; align-items: center; padding-block: clamp(3.55rem,4.7vw,5.15rem) }
 .intro { position: relative; z-index: 1 }
-.eyebrow,.kicker { font-size: .875rem; line-height: 1.45; color: var(--sea); font-weight: 600; letter-spacing: .125em; text-transform: uppercase; margin: 0 0 1.1rem }
+.eyebrow,.kicker { font-size: .875rem; line-height: 1.45; font-weight: 600; letter-spacing: .125em; text-transform: uppercase; margin: 0 0 1.1rem }
 .eyebrow { display: flex; align-items: center; gap: .9rem }
 .eyebrow::before { content: ""; width: 2.55rem; height: 1.5px; background: currentColor }
 h1 { font-size: clamp(4.5rem,7.35vw,6.65rem); line-height: 1.02; letter-spacing: -.052em; margin-left: -.043em }
@@ -83,8 +84,6 @@ h1 { font-size: clamp(4.5rem,7.35vw,6.65rem); line-height: 1.02; letter-spacing:
 .paper { display: grid; grid-template-columns: 4.25rem 1fr auto; gap: 1.15rem; align-items: start; padding: 1.65rem 0; border-bottom: 1px solid var(--line) }
 .paper time { font-size: 1rem; font-weight: 600; color: var(--sea); line-height: 1.9 }
 .paper h3 { font-size: 1.45rem; font-weight: 400; letter-spacing: -.014em }
-.paper h3 a { color: var(--ink) }
-.paper h3 a:hover { color: var(--sea) }
 sup { font-size: .64em; line-height: 0 }
 .paper p { margin-top: .37rem; line-height: 1.45 }
 .paper .source { color: var(--muted); font-size: .93rem; margin-top: .29rem }
@@ -99,6 +98,7 @@ sup { font-size: .64em; line-height: 0 }
 main > .split, main > section:not(#math-ai) > .split, .publications, footer .split { border-top: 1px solid var(--line) }
 .split { display: grid; grid-template-columns: 30% minmax(0,1fr); column-gap: 4%; padding-block: clamp(3.25rem,4.3vw,4.55rem) }
 .split h3 a { text-decoration-thickness: 1px; text-underline-offset: .16em }
+.split h3 a:hover { text-decoration-thickness: 2px }
 .split p,.writing,.record,.archive { font-size: 1.07rem; line-height: 1.7 }
 .split .kicker { font-size: .875rem; margin-bottom: .65rem }
 .stories { display: grid; gap: 1.75rem }
@@ -108,11 +108,11 @@ main > .split, main > section:not(#math-ai) > .split, .publications, footer .spl
 .note { color: var(--muted); font-size: .94rem }
 .side { margin-top: .95rem }
 details { border-block: 1px solid var(--line); margin-top: 1.6rem }
-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--ink); list-style: none; font-size: 1.1rem; font-weight: 500; padding: 1.18rem 0 }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-size: 1.1rem; font-weight: 500; padding: 1.18rem 0 }
 summary::-webkit-details-marker { display: none }
-summary::after { content: "+"; color: var(--sea); font: 400 1.65rem/1 Arial }
+summary::after { content: "+"; font: 400 1.65rem/1 Arial }
 details[open] > summary::after { content: "−" }
-summary:hover { color: var(--sea) }
+summary:hover { text-decoration: underline; text-underline-offset: .21em }
 .more-info details { margin: 0; border-bottom: 0 }
 .more-info details:last-child { border-bottom: 1px solid var(--line) }
 .writing { padding: 0 1.3rem 1.6rem; max-width: 52rem }
