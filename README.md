@@ -5,10 +5,10 @@ Die fertige Website liegt unter `docs/`. Öffne `docs/index.html` direkt im Brow
 ## Inhalte ändern
 
 - Die englischen Texte und alle angezeigten Publikationen stehen in `docs/index.html`. Die deutschen Kommentare im Quelltext markieren die Abschnitte.
-- Für einen neuen Artikel den ersten vollständigen Block `<article class="paper">…</article>` unter `id="papers"` kopieren und oberhalb der bisherigen Einträge einsetzen. Datum im `time`-Element, Titel, Autoren, Quelle, arXiv-Nummer und Linkziele anpassen. Jahresfilter und Trefferzahl entstehen automatisch. Gib jeweils das Jahr der Publikation bzw. der Vorabfassung an.
+- Für einen neuen Artikel den ersten vollständigen Block `<article class="paper">…</article>` unter `id="papers"` kopieren und oberhalb der bisherigen Einträge einsetzen. Datum im `time`-Element, Titel, Autoren, Quelle, arXiv-Nummer und Linkziele anpassen. Gib jeweils das Jahr der Publikation bzw. der Vorabfassung an.
 - Vorhandene Tagungsadressen liegen unter `docs/home/`. Die frühere Google-Sites-Startadresse `/home` führt zur Hauptseite.
 - `docs/assets/` enthält das Porträt und das Logo. Bei einem Bildwechsel bitte auch die Bildnachweise in der Hauptseite und in `docs/impressum.html` ändern.
-- `docs/style.css` regelt das Layout. `docs/main.js` steuert die Filter und das Menü. Die Inhalte bleiben ohne JavaScript lesbar.
+- `docs/style.css` regelt das Layout. `docs/main.js` steuert das Menü und ergänzt die Linkbeschriftungen für Screenreader. Die Inhalte bleiben ohne JavaScript lesbar.
 
 ## Mathematisches Motiv
 
