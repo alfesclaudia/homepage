@@ -76,23 +76,6 @@ h1 { font-size: clamp(4.5rem,7.35vw,6.65rem); line-height: 1.02; letter-spacing:
 
 .photo { width: 71%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 5%; border: none }
 
-/* Modular discriminant. The picture is independent of the portrait. */
-.research { grid-template-rows: auto 1fr; row-gap: 2rem; align-items: start }
-.stories { grid-column: 2; grid-row: 1 / span 2 }
-.disc { grid-row: 2; width: min(81%, 14.5rem); cursor: zoom-in; display: grid; gap: .85rem }
-.disc img, #delta-zoom img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50% }
-.disc span { display: flex; justify-content: center; align-items: center; gap: .6rem; font-size: .96rem; color: var(--sea) }
-.disc span svg { width: 1.05rem }
-.disc:hover span { text-decoration: underline; text-underline-offset: .22em }
-#delta-zoom { width: min(92vw, 40rem); box-sizing: border-box; max-height: 92vh; max-height: 92dvh; padding: clamp(1.15rem, 3vw, 2rem); background: white; color: var(--body); border: 1px solid var(--line); border-radius: .75rem; margin: auto }
-#delta-zoom::backdrop { background: rgb(16 44 48 / .36) }
-#delta-zoom img { width: min(100%, 55vh); width: min(100%, 55dvh); margin: 1.7rem auto }
-#delta-zoom .formula { white-space: nowrap; font-family: var(--serif); color: var(--ink); font-size: 1.1em }
-.disc-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem }
-.disc-head .close { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; color: var(--sea); border: 1px solid var(--line); border-radius: 50% }
-.disc-head .close:hover { border-color: currentColor }
-body:has(#delta-zoom[open]) { overflow: hidden }
-
 /* Publications */
 .publications { padding-block: clamp(3rem,4.2vw,4rem) 4.5rem }
 .section-head { justify-content: space-between; gap: 1.6rem; padding-bottom: 1.95rem; flex-wrap: wrap; border-bottom: 1px solid #cad9d6 }
@@ -145,6 +128,8 @@ summary:hover { color: var(--sea) }
 .more-info details:last-child { border-bottom: 1px solid #cad9d6 }
 .writing { padding: 0 1.3rem 1.6rem; max-width: 52rem }
 .writing li + li { margin-top: .85rem }
+.press-entry .note { display: block; margin-top: .12rem }
+.press-entry p { margin: .35rem 0 1.25rem; font-size: 1rem; line-height: 1.55 }
 .record { margin: .25rem 0 1.5rem; display: grid; grid-template-columns: 10.1rem 1fr; gap: 1.25rem 1rem }
 dt { color: var(--muted); font-size: .96rem; padding-top: .12rem }
 footer { background: white; color: var(--body) }
@@ -199,9 +184,6 @@ address p + p { margin: 0 }
   .section-head { flex-wrap: wrap; gap: 1.25rem }
   .section-head h2 { font-size: 2.15rem }
   .split { grid-template-columns: 1fr; gap: 1.7rem }
-  .research { grid-template-rows: auto auto auto }
-  .stories { grid-column: 1; grid-row: 2 }
-  .disc { grid-row: 3; margin: .55rem auto 0; width: min(60vw, 13rem) }
   .split h2 { font-size: 2.35rem }
   .paper { grid-template-columns: 3.2rem 1fr auto; gap: .9rem }
   .paper h3 { font-size: 1.35rem }
@@ -252,7 +234,6 @@ address p + p { margin: 0 }
   .split { gap: 1.5rem; padding-block: 2.8rem }
   .split h3 { font-size: 1.42rem }
   .split p,.writing,.record,.archive { font-size: 1rem; line-height: 1.6 }
-  .disc-head h3 { font-size: 1.32rem }
   .people,address,.record { grid-template-columns: 1fr }
   .people,address { gap: 1.5rem }
   .record { gap: .2rem }
@@ -276,7 +257,6 @@ address p + p { margin: 0 }
 }
 @media print {
   header,#filters,.file,.outline,.bottom,.skip { display: none !important }
-  .disc span svg, #delta-zoom { display: none }
   .paper[hidden] { display: grid !important }
   .paper { break-inside: avoid; grid-template-columns: 4rem auto }
   .paper div { grid-column: 2/3; grid-row: 1 }

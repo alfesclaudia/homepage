@@ -87,18 +87,9 @@ function draw(name,N,k,color) {
   png(name,N,bytes);
 }
 
-// The eight colours encode successively larger invariant magnitudes.
-// A nonlinear scale separates the two nearby critical values.
-const colors=[white,[226,244,240],[182,228,218],[121,199,186],[55,161,154],
-              [0,117,118],[0,82,92],[13,47,63]];
-function bands(x) {
-  const scale=1-Math.pow(Math.max(0,1-Math.pow(x,1.65)),.68);
-  return colors[Math.min(7,Math.floor(scale*8))];
-}
 const small=[white,[112,189,176],[0,118,114],[0,80,85]];
 function mark(x) {
   return small[Math.min(3,Math.floor(Math.pow(x,1.72)*4))];
 }
 const output=new URL('../docs/assets/',import.meta.url);
-draw(new URL("delta.png",output),1024,5,bands);
 draw(new URL("mark.png",output),144,10,mark);

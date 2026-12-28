@@ -48,16 +48,6 @@ window.addEventListener("scroll", markSection, {passive: true});
 window.addEventListener("resize", markSection);
 window.addEventListener("pageshow", markSection);
 
-// Den Plot auch per Tastatur vergrößern. Escape schließt den nativen Dialog.
-const plot = get("delta-zoom");
-get("open-disc").addEventListener("click", () => plot.showModal());
-plot.addEventListener("click", event => {
-  if (event.target !== plot) return;
-  const box = plot.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right ||
-      event.clientY < box.top || event.clientY > box.bottom) plot.close();
-});
-
 // Eine Publikation hat genau einen Eintrag in index.html.
 // Jahr und Suchtext werden daraus automatisch übernommen.
 const firstPage = 5;
