@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claudia Alfes · Mathematics at Bielefeld University</title>
   <meta name="description" content="Prof. Dr. Claudia Alfes, Bielefeld University. Research on modular forms, publications and preprints, mathematics and AI, teaching, conferences and contact details.">
-  <meta name="theme-color" content="#f5f9f8">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script defer src="main.js"></script>
 </head>
@@ -18,13 +18,13 @@
   <a class="skip" href="#about">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#about"><img src="assets/mark.svg" width="46" height="46" alt="">Claudia Alfes</a>
+      <a class="brand" href="#about" aria-current="location"><img src="assets/mark.png" width="46" height="46" alt="">Claudia Alfes</a>
       <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span><span></span></button>
       <nav id="navigation" aria-label="Main">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#math-ai">Math &amp; AI</a>
+        <a href="#math-ai">Math and AI</a>
         <a href="#team">Team</a>
+        <a href="#publications">Publications</a>
+        <a href="#service">Service and press</a>
         <a href="#teaching">Teaching</a>
         <a href="#events">Events</a>
       </nav>
@@ -52,16 +52,73 @@
           </ul>
         </div>
         <div class="portrait">
-          <img class="curve" src="assets/curves.svg" alt="" width="780" height="640">
           <img class="photo" src="assets/claudia-alfes.jpg" alt="Prof. Dr. Claudia Alfes" title="Foto © Universität Bielefeld / Michael Adamski" width="918" height="1000" fetchpriority="high">
         </div>
+      </div>
+    </section>
+
+    <!-- Mathematik und KI -->
+    <section id="math-ai">
+      <div class="wrap split research">
+        <h2>Math <i>and</i> AI</h2>
+        <button type="button" class="disc" id="open-disc" aria-label="Enlarge the plot of Ramanujan’s Delta function" aria-haspopup="dialog" aria-controls="delta-zoom">
+          <img src="assets/delta.png" width="1024" height="1024" alt="The invariant magnitude of Ramanujan’s Delta function on the Poincaré disc">
+          <span>Ramanujan’s Δ
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg>
+          </span>
+        </button>
+        <dialog id="delta-zoom" aria-labelledby="disc-title" aria-describedby="disc-info">
+          <div class="disc-head">
+            <h3 id="disc-title">Ramanujan’s Δ on the Poincaré disc</h3>
+            <form method="dialog">
+              <button type="submit" class="close" aria-label="Close plot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+            </form>
+          </div>
+          <img src="assets/delta.png" width="1024" height="1024" alt="Threefold symmetry of the modular discriminant, with finer details near the boundary">
+          <p id="disc-info">Darker shades show larger values of <span class="formula"><i>y</i><sup>6</sup> |Δ(τ)|</span>, where <span class="formula"><i>y</i> = Im τ</span>. The centre of the disc corresponds to <span class="formula">τ = (1 + <i>i</i>√3)/2</span>.</p>
+        </dialog>
+        <div class="stories">
+          <article>
+            <h3><a href="https://www.uni-muenster.de/MathematicsMuenster/ai-math/">AI and the Future of Mathematics</a></h3>
+            <p>How is AI changing the way we do mathematics? I co-organize this online seminar with Benjamin Brück, Lukas Kühne, Thomas Nikolaus, Timo Richarz and Tobias Weich.</p>
+          </article>
+          <article>
+            <h3><a href="https://ai.math.ms/">AI.MATH Initiative</a></h3>
+            <p>Thomas Nikolaus, Andreas Thom and I started this initiative to bring mathematicians into the debate about AI in research and education. Our drafts are open for discussion.</p>
+          </article>
+          <article>
+            <h3><a href="https://axiommath.ai/research/cut-to-the-same-measure/">Cut to the Same Measure</a></h3>
+            <p>A behind-the-scenes account of <a href="https://arxiv.org/abs/2607.13159">Beyond Mock Modularity</a>, my joint work with Ken Ono and Ashvin Swaminathan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arbeitsgruppe -->
+    <section class="wrap split" id="team">
+      <div><h2>Team</h2><p class="side"><a href="https://www.uni-bielefeld.de/fakultaeten/mathematik/ag/alfes/group/">Research group at Bielefeld</a></p></div>
+      <div class="people">
+        <div>
+          <h3>Doctoral students</h3>
+          <p><a href="https://sites.google.com/view/carlos-caralps/about">Carlos Caralps</a><br><span class="note">Joint supervision with <a href="https://sites.google.com/view/lgehrmann/">Lennart Gehrmann</a></span></p>
+          <p><a href="https://www.uni-bielefeld.de/fakultaeten/mathematik/ag/alfes/group/">Anna Guntermann</a></p>
+        </div>
+        <div>
+          <h3>Postdocs, past &amp; present</h3>
+          <p><a href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?lang=EN&amp;personId=442100924">Gabriele Bogo</a></p>
+          <p><a href="https://sites.google.com/view/annikaburmester">Annika Burmester</a></p>
+          <p><a href="https://sites.google.com/view/paul-kiefer">Paul Kiefer</a></p>
+        </div>
+        <div><h3>Former doctoral student</h3><p><a href="https://www.mathematik.tu-darmstadt.de/fb/personal/details/strathausen_rebekka.de.jsp">Rebekka Strathausen</a></p></div>
+        <div><h3>Research project</h3><p><a href="https://trr358.math.uni-bielefeld.de/projects/view/B1">Charlotte Dombrowsky</a> <span class="note">· TRR 358</span></p></div>
+        <div><h3>Secretary</h3><p><a href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=633464409">Monika Gohlke</a></p></div>
       </div>
     </section>
 
     <!-- Veröffentlichungen. Neue Einträge direkt unter id="papers" einfügen. -->
     <section class="wrap publications" id="publications" tabindex="-1" aria-labelledby="publication-title">
       <div class="section-head">
-        <h2 id="publication-title">Publications <i>&amp;</i> preprints</h2>
+        <h2 id="publication-title">Publications</h2>
         <div id="filters" hidden>
           <label class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
@@ -347,50 +404,42 @@
       </details>
     </section>
 
-    <!-- Mathematik und KI -->
-    <section class="tint" id="math-ai">
+    <!-- Wissenschaftliches Engagement und Presse -->
+    <section id="service">
       <div class="wrap split">
-        <h2>Math <i>&amp;</i> AI</h2>
-        <div class="stories">
-          <article>
-            <h3><a href="https://www.uni-muenster.de/MathematicsMuenster/ai-math/">AI and the Future of Mathematics</a></h3>
-            <p>How is AI changing the way we do mathematics? I co-organize this online seminar with Benjamin Brück, Lukas Kühne, Thomas Nikolaus, Timo Richarz and Tobias Weich.</p>
-          </article>
-          <article>
-            <h3><a href="https://ai.math.ms/">AI.MATH Initiative</a></h3>
-            <p>Thomas Nikolaus, Andreas Thom and I started this initiative to bring mathematicians into the debate about AI in research and education. Our drafts are open for discussion.</p>
-          </article>
-          <article>
-            <h3><a href="https://axiommath.ai/research/cut-to-the-same-measure/">Cut to the Same Measure</a></h3>
-            <p>A behind-the-scenes account of <a href="https://arxiv.org/abs/2607.13159">Beyond Mock Modularity</a>, my joint work with Ken Ono and Ashvin Swaminathan.</p>
-          </article>
+        <h2>Service <i>and</i> press</h2>
+        <div class="more-info">
+          <details>
+            <summary>Leadership &amp; service</summary>
+            <ul class="writing">
+              <li>Editorial board member, <a href="https://link.springer.com/journal/11139">The Ramanujan Journal</a></li>
+              <li>Spokesperson, <a href="https://www.uni-bielefeld.de/forschung/profil/fokusbereiche/esymath/">Emerging Synergies in Mathematics</a> at Bielefeld University</li>
+              <li>Management board member, <a href="https://trr358.math.uni-bielefeld.de/">TRR 358 – Integral Structures in Geometry and Representation Theory</a></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Funding &amp; fellowships</summary>
+            <ul class="writing">
+              <li><a href="https://trr358.math.uni-bielefeld.de/">CRC/TRR 358</a> · Integral Structures in Geometry and Representation Theory</li>
+              <li><a href="https://gsonet.org/foerderprogramme/klaus-tschira-boost-fund/">Klaus Tschira Boost Fund</a> · Fellowship, 2020</li>
+              <li>Daimler and Benz Foundation · Scholarship for the project “CM integrals of Igusa invariants”, 2020</li>
+              <li>North Rhine-Westphalian Academy of Sciences, Humanities and the Arts · Appointed to the Junges Kolleg in 2020</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Press &amp; interviews</summary>
+            <ul class="writing">
+              <li><a href="https://www.quantamagazine.org/behold-modular-forms-the-fifth-fundamental-operation-of-math-20230921/">Behold Modular Forms, the ‘Fifth Fundamental Operation’ of Math</a> · Quanta Magazine</li>
+              <li><a href="https://aktuell.uni-bielefeld.de/2023/08/29/magic-equations/?lang=en">Magic equations</a> · Bielefeld University</li>
+              <li><a href="https://aktuell.uni-bielefeld.de/2023/09/12/doing-mathematics-means-being-creative/?lang=en">Doing mathematics means being creative</a> · Bielefeld University</li>
+            </ul>
+          </details>
         </div>
-      </div>
-    </section>
-
-    <!-- Arbeitsgruppe -->
-    <section class="wrap split" id="team">
-      <div><h2>Team</h2><p class="side"><a href="https://www.uni-bielefeld.de/fakultaeten/mathematik/ag/alfes/group/">Research group at Bielefeld</a></p></div>
-      <div class="people">
-        <div>
-          <h3>Doctoral students</h3>
-          <p><a href="https://sites.google.com/view/carlos-caralps/about">Carlos Caralps</a><br><span class="note">Joint supervision with <a href="https://sites.google.com/view/lgehrmann/">Lennart Gehrmann</a></span></p>
-          <p><a href="https://www.uni-bielefeld.de/fakultaeten/mathematik/ag/alfes/group/">Anna Guntermann</a></p>
-        </div>
-        <div>
-          <h3>Postdocs, past &amp; present</h3>
-          <p><a href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?lang=EN&amp;personId=442100924">Gabriele Bogo</a></p>
-          <p><a href="https://sites.google.com/view/annikaburmester">Annika Burmester</a></p>
-          <p><a href="https://sites.google.com/view/paul-kiefer">Paul Kiefer</a></p>
-        </div>
-        <div><h3>Former doctoral student</h3><p><a href="https://www.mathematik.tu-darmstadt.de/fb/personal/details/strathausen_rebekka.de.jsp">Rebekka Strathausen</a></p></div>
-        <div><h3>Research project</h3><p><a href="https://trr358.math.uni-bielefeld.de/projects/view/B1">Charlotte Dombrowsky</a> <span class="note">· TRR 358</span></p></div>
-        <div><h3>Secretary</h3><p><a href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=633464409">Monika Gohlke</a></p></div>
       </div>
     </section>
 
     <!-- Lehre -->
-    <section class="tint" id="teaching">
+    <section id="teaching">
       <div class="wrap split">
         <h2>Teaching</h2>
         <div>
@@ -448,39 +497,6 @@
             <dt>Sep 2018</dt><dd>Women in Automorphic Forms · Darmstadt</dd>
           </dl>
         </details>
-      </div>
-    </section>
-
-    <section class="tint">
-      <div class="wrap split">
-        <h2>Service <i>&amp;</i> press</h2>
-        <div class="more-info">
-          <details>
-            <summary>Leadership &amp; service</summary>
-            <ul class="writing">
-              <li>Editorial board member, <a href="https://link.springer.com/journal/11139">The Ramanujan Journal</a></li>
-              <li>Spokesperson, <a href="https://www.uni-bielefeld.de/forschung/profil/fokusbereiche/esymath/">Emerging Synergies in Mathematics</a> at Bielefeld University</li>
-              <li>Management board member, <a href="https://trr358.math.uni-bielefeld.de/">TRR 358 – Integral Structures in Geometry and Representation Theory</a></li>
-            </ul>
-          </details>
-          <details>
-            <summary>Funding &amp; fellowships</summary>
-            <ul class="writing">
-              <li><a href="https://trr358.math.uni-bielefeld.de/">CRC/TRR 358</a> · Integral Structures in Geometry and Representation Theory</li>
-              <li><a href="https://gsonet.org/foerderprogramme/klaus-tschira-boost-fund/">Klaus Tschira Boost Fund</a> · Fellowship, 2020</li>
-              <li>Daimler and Benz Foundation · Scholarship for the project “CM integrals of Igusa invariants”, 2020</li>
-              <li>North Rhine-Westphalian Academy of Sciences, Humanities and the Arts · Appointed to the Junges Kolleg in 2020</li>
-            </ul>
-          </details>
-          <details>
-            <summary>Press &amp; interviews</summary>
-            <ul class="writing">
-              <li><a href="https://www.quantamagazine.org/behold-modular-forms-the-fifth-fundamental-operation-of-math-20230921/">Behold Modular Forms, the ‘Fifth Fundamental Operation’ of Math</a> · Quanta Magazine</li>
-              <li><a href="https://aktuell.uni-bielefeld.de/2023/08/29/magic-equations/?lang=en">Magic equations</a> · Bielefeld University</li>
-              <li><a href="https://aktuell.uni-bielefeld.de/2023/09/12/doing-mathematics-means-being-creative/?lang=en">Doing mathematics means being creative</a> · Bielefeld University</li>
-            </ul>
-          </details>
-        </div>
       </div>
     </section>
   </main>

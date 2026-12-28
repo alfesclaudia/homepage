@@ -5,7 +5,6 @@
   --sea: #006961;
   --muted: #526669;
   --line: #dce5e3;
-  --mist: #f3f8f6;
   --serif: Georgia, "Times New Roman", serif;
   --bar: 5.4rem;
   font: 100%/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -36,18 +35,18 @@ p + p, h3 + p { margin-top: .6rem }
 /* Navigation */
 header { position: sticky; top: 0; z-index: 10; background: white; box-shadow: 0 1px 0 #16393416 }
 .bar, .brand, nav, nav a, .contact, .profiles, .profiles a, .university, .file, .outline, .section-head, #filters, .search, .years, .bottom { display: flex; align-items: center }
-.bar { min-height: var(--bar); gap: clamp(1.75rem,3.6vw,4rem) }
+.bar { min-height: var(--bar); gap: clamp(1.25rem,2.4vw,2.5rem) }
 .brand,nav a,.contact,.profiles a,.university,.paper h3 a,.file,.outline { text-decoration: none }
 .brand { width: fit-content; flex-shrink: 0; gap: .75rem; color: var(--ink); font: 400 1.63rem/1.1 var(--serif); letter-spacing: -.036em }
-nav { gap: clamp(1.25rem,2.4vw,2.65rem); margin-left: auto }
-nav a { position: relative; font-size: .99rem; font-weight: 500; padding: .6rem 0; color: #293d40 }
+nav { gap: clamp(1.2rem,2vw,2.1rem); margin-left: auto }
+nav a { white-space: nowrap; position: relative; font-size: .99rem; font-weight: 500; padding: .6rem 0; color: #293d40 }
 nav a::after { content: ""; height: 2px; position: absolute; inset: auto 0 .11rem; background: var(--sea); transform: scaleX(0); transition: transform .18s }
 nav a[aria-current],nav a:hover { color: var(--sea) }
 nav a[aria-current]::after,nav a:hover::after { transform: scaleX(1) }
 .contact,.outline,.file { width: fit-content; gap: .55rem; font-size: .96rem; font-weight: 500; line-height: 1.3; border-radius: .54rem; transition: background .17s, color .17s }
-.contact { color: white; background: #075f59; padding: .8rem 1.25rem }
+.contact { color: var(--sea); border: 1px solid #86afa9; background: white; padding: .74rem 1.14rem }
 .contact svg { width: 1.12rem }
-.contact:hover,.outline:hover,.file:hover { color: white; background: #084b48 }
+.contact:hover,.outline:hover,.file:hover { color: #084b48; border-color: #084b48; background: white }
 .menu { order: 3; width: 2.7rem; height: 2.7rem; place-content: center; display: grid; gap: 5px }
 .menu span { width: 23px; height: 2px; background: var(--ink) }
 .menu[aria-expanded=true] span:first-child { transform: translateY(7px) rotate(45deg) }
@@ -55,8 +54,8 @@ nav a[aria-current]::after,nav a:hover::after { transform: scaleX(1) }
 .menu[aria-expanded=true] span:last-child { transform: translateY(-7px) rotate(-45deg) }
 
 /* Intro */
-#about { background: linear-gradient(104deg,#f8faf8 17%,#f2f8f6 61%,#e5f3f0); overflow: hidden; border-bottom: 1px solid var(--line) }
-.hero { display: grid; grid-template-columns: 55% 45%; align-items: center; padding-block: clamp(3.55rem,5.1vw,5.55rem) }
+#about { background: white }
+.hero { display: grid; grid-template-columns: 55% 45%; align-items: center; padding-block: clamp(3.55rem,4.7vw,5.15rem) }
 .intro { position: relative; z-index: 1 }
 .eyebrow,.kicker { font-size: .875rem; line-height: 1.45; color: var(--sea); font-weight: 600; letter-spacing: .125em; text-transform: uppercase; margin: 0 0 1.1rem }
 .eyebrow { display: flex; align-items: center; gap: .9rem }
@@ -72,10 +71,27 @@ h1 { font-size: clamp(4.5rem,7.35vw,6.65rem); line-height: 1.02; letter-spacing:
 .profiles a:hover,.university:hover,.paper h3 a:hover { text-decoration: underline }
 .profiles svg { width: 1.28rem; height: 1.28rem }
 .profiles li:first-child svg { width: 1.55rem; height: 1.55rem }
-.portrait { pointer-events: none; position: relative; display: grid; place-items: center; align-self: stretch }
-.curve,.photo { position: absolute; left: 54%; top: 50%; transform: translate(-50%,-50%); height: auto }
-.curve { width: 147% }
-.photo { width: 71%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 5%; border: .4rem solid #fff; box-shadow: 0 6px 26px #0f433a12 }
+.portrait { position: relative; display: grid; place-items: center; align-self: stretch }
+.photo { position: absolute; left: 54%; top: 50%; transform: translate(-50%,-50%); height: auto }
+
+.photo { width: 71%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 5%; border: none }
+
+/* Modular discriminant. The picture is independent of the portrait. */
+.research { grid-template-rows: auto 1fr; row-gap: 2rem; align-items: start }
+.stories { grid-column: 2; grid-row: 1 / span 2 }
+.disc { grid-row: 2; width: min(81%, 14.5rem); cursor: zoom-in; display: grid; gap: .85rem }
+.disc img, #delta-zoom img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50% }
+.disc span { display: flex; justify-content: center; align-items: center; gap: .6rem; font-size: .96rem; color: var(--sea) }
+.disc span svg { width: 1.05rem }
+.disc:hover span { text-decoration: underline; text-underline-offset: .22em }
+#delta-zoom { width: min(92vw, 40rem); box-sizing: border-box; max-height: 92vh; max-height: 92dvh; padding: clamp(1.15rem, 3vw, 2rem); background: white; color: var(--body); border: 1px solid var(--line); border-radius: .75rem; margin: auto }
+#delta-zoom::backdrop { background: rgb(16 44 48 / .36) }
+#delta-zoom img { width: min(100%, 55vh); width: min(100%, 55dvh); margin: 1.7rem auto }
+#delta-zoom .formula { white-space: nowrap; font-family: var(--serif); color: var(--ink); font-size: 1.1em }
+.disc-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem }
+.disc-head .close { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; color: var(--sea); border: 1px solid var(--line); border-radius: 50% }
+.disc-head .close:hover { border-color: currentColor }
+body:has(#delta-zoom[open]) { overflow: hidden }
 
 /* Publications */
 .publications { padding-block: clamp(3rem,4.2vw,4rem) 4.5rem }
@@ -107,8 +123,9 @@ sup { font-size: .64em; line-height: 0 }
 .outline { margin: 1.7rem auto; padding: .8rem 1.3rem; font-size: 1rem }
 
 /* Academic sections and archive pages */
-.tint { background: var(--mist) }
-.split { display: grid; grid-template-columns: 30% 1fr; gap: 4%; padding-block: clamp(3.5rem,5vw,5.5rem) }
+/* Pure white sections with fine rules at the width of the text. */
+main > .split, main > section > .split, .publications, footer .split { border-top: 1px solid var(--line) }
+.split { display: grid; grid-template-columns: 30% minmax(0,1fr); column-gap: 4%; padding-block: clamp(3.25rem,4.3vw,4.55rem) }
 .split h3 a { text-decoration-thickness: 1px; text-underline-offset: .16em }
 .split p,.writing,.record,.archive { font-size: 1.07rem; line-height: 1.7 }
 .split .kicker { font-size: .875rem; margin-bottom: .65rem }
@@ -130,11 +147,10 @@ summary:hover { color: var(--sea) }
 .writing li + li { margin-top: .85rem }
 .record { margin: .25rem 0 1.5rem; display: grid; grid-template-columns: 10.1rem 1fr; gap: 1.25rem 1rem }
 dt { color: var(--muted); font-size: .96rem; padding-top: .12rem }
-footer { background: #11383b; color: #e6f3ef }
-footer h2,footer a,footer a:hover { color: white }
+footer { background: white; color: var(--body) }
 address { font-style: normal }
 address p + p { margin: 0 }
-.bottom { gap: 1.85rem; border-top: 1px solid #ffffff3d; padding-block: 1.65rem; font-size: .9rem; flex-wrap: wrap }
+.bottom { gap: 1.85rem; border-top: 1px solid var(--line); padding-block: 1.65rem; font-size: .9rem; flex-wrap: wrap }
 .bottom span { margin-right: auto }
 .archive { max-width: min(86%,50rem); margin: 0 auto; padding-block: 2rem 5rem }
 .archive .brand { margin: 0 0 4rem }
@@ -149,13 +165,21 @@ address p + p { margin: 0 }
 
 @media (max-width: 76rem) {
   .wrap { width: 89% }
-  .bar { gap: 1.8rem }
-  nav { gap: 1.4rem }
+  .bar { gap: 1.25rem }
+  nav { gap: 1.15rem }
   .profiles li + li::before { margin-inline: .85rem }
   .profiles a { font-size: .93rem }
-  .curve { width: 150% }
+
   .photo { width: 76% }
   .section-head h2 { font-size: 2.36rem }
+}
+@media (min-width: 62.01rem) and (max-width: 70rem) {
+  .brand { font-size: 1.44rem; gap: .56rem }
+  .brand img { width: 2.4rem; height: auto }
+  .contact { padding: .67rem .79rem }
+  nav a { font-size: .93rem }
+  nav { gap: .95rem }
+  .bar { gap: 1rem }
 }
 @media (max-width: 62rem) {
   :root { --bar: 4.65rem }
@@ -171,10 +195,13 @@ address p + p { margin: 0 }
   .profiles a { min-height: 2rem }
   .bio { line-height: 1.55; font-size: 1.05rem }
   .photo { width: 86%; left: 53% }
-  .curve { width: 173% }
+
   .section-head { flex-wrap: wrap; gap: 1.25rem }
   .section-head h2 { font-size: 2.15rem }
   .split { grid-template-columns: 1fr; gap: 1.7rem }
+  .research { grid-template-rows: auto auto auto }
+  .stories { grid-column: 1; grid-row: 2 }
+  .disc { grid-row: 3; margin: .55rem auto 0; width: min(60vw, 13rem) }
   .split h2 { font-size: 2.35rem }
   .paper { grid-template-columns: 3.2rem 1fr auto; gap: .9rem }
   .paper h3 { font-size: 1.35rem }
@@ -194,8 +221,8 @@ address p + p { margin: 0 }
   nav a { width: fit-content }
   .hero { display: flex; flex-direction: column-reverse; gap: 2.5rem; padding-block: 2.1rem 2.5rem }
   .portrait { height: min(55vw,15.5rem); width: 100%; margin: .25rem auto }
-  .photo { left: 50%; height: 100%; width: auto; border-width: .28rem }
-  .curve { width: min(99vw,27rem); left: 50% }
+  .photo { left: 50%; height: 100%; width: auto }
+
   .intro { width: 100%; text-align: center }
   .eyebrow { font-size: .77rem; gap: .72rem; margin-bottom: .6rem }
   .intro .eyebrow { justify-content: center }
@@ -225,6 +252,7 @@ address p + p { margin: 0 }
   .split { gap: 1.5rem; padding-block: 2.8rem }
   .split h3 { font-size: 1.42rem }
   .split p,.writing,.record,.archive { font-size: 1rem; line-height: 1.6 }
+  .disc-head h3 { font-size: 1.32rem }
   .people,address,.record { grid-template-columns: 1fr }
   .people,address { gap: 1.5rem }
   .record { gap: .2rem }
@@ -247,7 +275,8 @@ address p + p { margin: 0 }
   .search { flex-basis: 100% }
 }
 @media print {
-  header,.curve,#filters,.file,.outline,.bottom,.skip { display: none !important }
+  header,#filters,.file,.outline,.bottom,.skip { display: none !important }
+  .disc span svg, #delta-zoom { display: none }
   .paper[hidden] { display: grid !important }
   .paper { break-inside: avoid; grid-template-columns: 4rem auto }
   .paper div { grid-column: 2/3; grid-row: 1 }
