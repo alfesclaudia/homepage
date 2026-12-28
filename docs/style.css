@@ -101,7 +101,10 @@ main > .split, main > section:not(#math-ai) > .split, .publications, footer .spl
 .split h3 a:hover { text-decoration-thickness: 2px }
 .split p,.writing,.record,.archive { font-size: 1.07rem; line-height: 1.7 }
 .split .kicker { font-size: .875rem; margin-bottom: .65rem }
-.stories { display: grid; gap: 1.75rem }
+.stories { display: grid; gap: 1.4rem; padding-left: 1.15rem }
+.stories li::marker { color: var(--ink) }
+.stories p > a:first-of-type { color: var(--ink); font-weight: 600; text-decoration-color: currentColor }
+.stories p > a:first-of-type:hover { text-decoration-thickness: 2px }
 .people,address { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.4rem }
 .people h3 { font-size: 1.42rem }
 .people p + p { margin-top: .2rem }
