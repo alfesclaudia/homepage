@@ -4,19 +4,20 @@
   --body: #314447;
   --sea: #006961;
   --muted: #526669;
-  --line: #dce5e3;
+  --line: #e3e3e3;
   --serif: Georgia, "Times New Roman", serif;
   --bar: 5.4rem;
   font: 100%/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--body);
+  color-scheme: only light;
   background: white;
   scroll-padding-top: var(--bar);
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box }
 body,h1,h2,h3,p,ul,dd { margin: 0 }
+body, main, section, header, footer { background: #fff }
 [hidden] { display: none !important }
-::selection { color: #0c2628; background: #b6e4d8 }
 a { color: var(--sea); text-decoration-color: #9dc8c2; text-underline-offset: .21em }
 a:hover { color: #0b4541; text-decoration-color: currentColor }
 :focus-visible { outline: 3px solid #c47b3e; outline-offset: 4px }
@@ -33,7 +34,7 @@ p + p, h3 + p { margin-top: .6rem }
 .skip:focus { top: 1rem }
 
 /* Navigation */
-header { position: sticky; top: 0; z-index: 10; background: white; box-shadow: 0 1px 0 #16393416 }
+header { position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--line) }
 .bar, .brand, nav, nav a, .contact, .profiles, .profiles a, .university, .file, .bottom { display: flex; align-items: center }
 .bar { min-height: var(--bar); gap: clamp(1.25rem,2.4vw,2.5rem) }
 .brand,nav a,.contact,.profiles a,.university,.paper h3 a,.file { text-decoration: none }
@@ -54,7 +55,7 @@ nav a[aria-current]::after,nav a:hover::after { transform: scaleX(1) }
 .menu[aria-expanded=true] span:last-child { transform: translateY(-7px) rotate(-45deg) }
 
 /* Intro */
-#about { background: white }
+#about { background: linear-gradient(104deg, #f8faf8 17%, #f2f8f6 61%, #e5f3f0) }
 .hero { display: grid; grid-template-columns: 55% 45%; align-items: center; padding-block: clamp(3.55rem,4.7vw,5.15rem) }
 .intro { position: relative; z-index: 1 }
 .eyebrow,.kicker { font-size: .875rem; line-height: 1.45; color: var(--sea); font-weight: 600; letter-spacing: .125em; text-transform: uppercase; margin: 0 0 1.1rem }
@@ -78,7 +79,7 @@ h1 { font-size: clamp(4.5rem,7.35vw,6.65rem); line-height: 1.02; letter-spacing:
 
 /* Publications */
 .publications { padding-block: clamp(3rem,4.2vw,4rem) 4.5rem }
-.publications h2 { padding-bottom: 1.95rem; border-bottom: 1px solid #cad9d6 }
+.publications h2 { padding-bottom: 1.95rem; border-bottom: 1px solid var(--line) }
 .paper { display: grid; grid-template-columns: 4.25rem 1fr auto; gap: 1.15rem; align-items: start; padding: 1.65rem 0; border-bottom: 1px solid var(--line) }
 .paper time { font-size: 1rem; font-weight: 600; color: var(--sea); line-height: 1.9 }
 .paper h3 { font-size: 1.45rem; font-weight: 400; letter-spacing: -.014em }
@@ -95,7 +96,7 @@ sup { font-size: .64em; line-height: 0 }
 
 /* Academic sections and archive pages */
 /* Pure white sections with fine rules at the width of the text. */
-main > .split, main > section > .split, .publications, footer .split { border-top: 1px solid var(--line) }
+main > .split, main > section:not(#math-ai) > .split, .publications, footer .split { border-top: 1px solid var(--line) }
 .split { display: grid; grid-template-columns: 30% minmax(0,1fr); column-gap: 4%; padding-block: clamp(3.25rem,4.3vw,4.55rem) }
 .split h3 a { text-decoration-thickness: 1px; text-underline-offset: .16em }
 .split p,.writing,.record,.archive { font-size: 1.07rem; line-height: 1.7 }
@@ -106,19 +107,18 @@ main > .split, main > section > .split, .publications, footer .split { border-to
 .people p + p { margin-top: .2rem }
 .note { color: var(--muted); font-size: .94rem }
 .side { margin-top: .95rem }
-details { border-block: 1px solid #cad9d6; margin-top: 1.6rem }
+details { border-block: 1px solid var(--line); margin-top: 1.6rem }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--ink); list-style: none; font-size: 1.1rem; font-weight: 500; padding: 1.18rem 0 }
 summary::-webkit-details-marker { display: none }
 summary::after { content: "+"; color: var(--sea); font: 400 1.65rem/1 Arial }
 details[open] > summary::after { content: "−" }
 summary:hover { color: var(--sea) }
 .more-info details { margin: 0; border-bottom: 0 }
-.more-info details:last-child { border-bottom: 1px solid #cad9d6 }
+.more-info details:last-child { border-bottom: 1px solid var(--line) }
 .writing { padding: 0 1.3rem 1.6rem; max-width: 52rem }
 .writing li + li { margin-top: .85rem }
 .record { margin: .25rem 0 1.5rem; display: grid; grid-template-columns: 10.1rem 1fr; gap: 1.25rem 1rem }
 dt { color: var(--muted); font-size: .96rem; padding-top: .12rem }
-footer { background: white; color: var(--body) }
 address { font-style: normal }
 address p + p { margin: 0 }
 .bottom { gap: 1.85rem; border-top: 1px solid var(--line); padding-block: 1.65rem; font-size: .9rem; flex-wrap: wrap }
