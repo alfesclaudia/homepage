@@ -58,36 +58,41 @@ function chunk(type, data) {
   const content=Buffer.concat([Buffer.from(type),data]);
   return Buffer.concat([int32(data.length),content,int32(crc32(content))]);
 }
-function png(path,N,rgb) {
-  const ihdr=Buffer.concat([int32(N),int32(N),Buffer.from([8,2,0,0,0])]);
+function png(path,N,rgba) {
+  const ihdr=Buffer.concat([int32(N),int32(N),Buffer.from([8,6,0,0,0])]);
   const buffer=Buffer.concat([Buffer.from("89504e470d0a1a0a","hex"),
-    chunk('IHDR',ihdr),chunk('IDAT',deflateSync(rgb,{level:9})),chunk('IEND',Buffer.alloc(0))]);
+    chunk('IHDR',ihdr),chunk('IDAT',deflateSync(rgba,{level:9})),chunk('IEND',Buffer.alloc(0))]);
   writeFileSync(path,buffer);
 }
 const white=[255,255,255];
 function draw(name,N,k,color) {
-  const bytes=Buffer.alloc(N*(N*3+1));
+  const stride=N*4+1;
+  const bytes=Buffer.alloc(N*stride);
   for (let j=0;j<N;j++) {
     for(let i=0;i<Math.ceil(N/2);i++) {
-      let red=0,green=0,blue=0;
+      let red=0,green=0,blue=0,covered=0;
       for(let m=0;m<k;m++) for(let n=0;n<k;n++) {
         const u=(i+(m+0.5)/k)*2/N-1,v=1-(j+(n+0.5)/k)*2/N;
         const t=magnitude(u,v);
-        const c=t===null ? white:color(t);
+        if (t===null) continue;
+        covered++;
+        const c=color(t);
         red+=c[0];green+=c[1];blue+=c[2];
       }
-      const offset=j*(N*3+1)+1;
+      if (!covered) continue;
+      const offset=j*stride+1;
       for (let x of [i,N-1-i]) {
-        bytes[offset+x*3]=Math.round(red/(k*k));
-        bytes[offset+x*3+1]=Math.round(green/(k*k));
-        bytes[offset+x*3+2]=Math.round(blue/(k*k));
+        bytes[offset+x*4]=Math.round(red/covered);
+        bytes[offset+x*4+1]=Math.round(green/covered);
+        bytes[offset+x*4+2]=Math.round(blue/covered);
+        bytes[offset+x*4+3]=Math.round(255*covered/(k*k));
       }
     }
   }
   png(name,N,bytes);
 }
 
-const small=[white,[112,189,176],[0,118,114],[0,80,85]];
+const small=[white,[89,138,189],[142,180,223],[187,212,238]];
 function mark(x) {
   return small[Math.min(3,Math.floor(Math.pow(x,1.72)*4))];
 }

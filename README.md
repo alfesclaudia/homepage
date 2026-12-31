@@ -12,9 +12,9 @@ Die fertige Website liegt unter `docs/`. Öffne `docs/index.html` direkt im Brow
 
 ## Mathematisches Motiv
 
-Das Logo auf der Poincaré-Scheibe zeigt den modular invarianten Betrag \(y^6 |\Delta(\tau)|\) für \(y=\operatorname{Im}\tau\). Die Berechnung verwendet die Produktformel der normierten Spitzenform vom Gewicht 12 und die Abbildung \(\tau=1/2+(i\sqrt{3}/2)(1-iw)/(1+iw)\). Das Logo verwendet vier Farbstufen. Dunkle Bereiche entsprechen hohen Werten.
+Das Logo auf der Poincaré-Scheibe zeigt den modular invarianten Betrag \(y^6 |\Delta(\tau)|\) für \(y=\operatorname{Im}\tau\). Die Berechnung verwendet die Produktformel der normierten Spitzenform vom Gewicht 12 und die Abbildung \(\tau=1/2+(i\sqrt{3}/2)(1-iw)/(1+iw)\). Die vier Farbstufen reichen von Weiß für die niedrigsten Werte über zwei Blautöne bis zu Himmelblau für die höchsten Werte.
 
-Das Logo liegt als fertige PNG-Datei vor. Der optionale Befehl `node tools/delta.mjs` im Projektordner berechnet das Logo mit Node.js ab Version 22.2 neu. Für die Anzeige und für GitHub Pages ist dieser Schritt nicht nötig.
+Das Logo liegt als fertige PNG-Datei vor. Die Startseite verwendet zusätzlich die Favicons `docs/favicon.svg` und `docs/favicon.ico`. Der optionale Befehl `node tools/delta.mjs` im Projektordner berechnet das Logo mit Node.js ab Version 22.2 neu. Für die Anzeige und für GitHub Pages ist dieser Schritt nicht nötig.
 
 ## GitHub Pages
 
